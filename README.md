@@ -15,9 +15,6 @@ annotations/
   label_map.pbtxt
   train.record
   test.record
-test/
-  *.jpg
-  *.xml
 my_ssd_mobnet/
   pipeline.config
   ckpt-*
@@ -49,6 +46,20 @@ checked-in model artifacts. Newer TensorFlow releases may require re-training or
 re-exporting the model.
 
 ## Usage
+
+### Run the local browser UI
+
+The browser UI loads the checked-in TensorFlow.js model and uses the webcam
+directly, so it does not require the TensorFlow/Python setup.
+
+```powershell
+cd "D:\New folder\sign lang\Sign Language Project Source Code\ASL_to_English-main"
+npm start
+```
+
+Open `http://127.0.0.1:3000`, then select **Start camera**. Allow webcam access
+when the browser asks. Keep the hand sign inside the camera frame and press
+`Stop` or close the page to end the session.
 
 ### 1. Collect images
 

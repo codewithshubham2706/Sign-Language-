@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASL Sign Detector</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">LOCAL MODEL</p>
+          <h1>ASL Sign Detector</h1>
+        </div>
+        <div id="status" class="status status-loading">
+          <span class="status-dot"></span>
+          <span>Loading model...</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="camera-card">
+          <div class="camera-stage">
+            <video id="webcam" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div id="cameraPlaceholder" class="camera-placeholder">
+              <div class="camera-icon" aria-hidden="true"></div>
+              <p>Camera is stopped</p>
+            </div>
+          </div>
+
+          <div class="camera-actions">
+            <button id="startButton" class="button button-primary" type="button">
+              Start camera
+            </button>
+            <button id="stopButton" class="button button-secondary" type="button" disabled>
+              Stop
+            </button>
+          </div>
+        </div>
+
+        <aside class="prediction-panel">
+          <p class="panel-label">CURRENT DETECTION</p>
+          <div class="prediction-result">
+            <span id="prediction">Waiting</span>
+            <strong id="confidence">--%</strong>
+          </div>
+          <div class="confidence-track" aria-label="Detection confidence">
+            <span id="confidenceBar"></span>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="panel-label">SUPPORTED SIGNS</p>
+          <div class="sign-grid">
+            <span>Hello</span>
+            <span>Yes</span>
+            <span>No</span>
+            <span>Thanks</span>
+            <span>I Love You</span>
+            <span>Please</span>
+          </div>
+
+          <div class="tip">
+            <strong>Tip</strong>
+            <p>Keep one hand clearly visible and hold the sign steady.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

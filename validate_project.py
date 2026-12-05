@@ -22,7 +22,6 @@ def main():
         "realtime_image_collection.ipynb",
         "annotations/label_map.pbtxt",
         "annotations/train.record",
-        "annotations/test.record",
         "my_ssd_mobnet/pipeline.config",
         "my_ssd_mobnet/tfjsexport/model.json",
     ]
